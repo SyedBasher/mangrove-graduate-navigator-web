@@ -52,3 +52,39 @@ export function fetchFullReport(sessionId, language = 'en', { country = 'BD' } =
     country,
   }, { responseType: 'text' });
 }
+
+// Payment calls return the gateway's JSON body together with the HTTP status,
+// because a refused or failed payment carries the customer-facing reason
+// (bKash code and EN/BN message) in its body.
+async function paymentRequest(path, body) {
+  const token = await accessToken();
+  const response = await fetch(endpoint(path), {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  let data = null;
+  try { data = await response.json(); } catch { data = null; }
+  return { status: response.status, ok: response.ok, data };
+}
+
+export function createBkashPayment(sessionId, uatCode) {
+  return paymentRequest('/payments/bkash/create', {
+    session_id: sessionId,
+    ...(uatCode ? { uat_code: uatCode } : {}),
+  });
+}
+
+export function executeBkashPayment({ session_id, payment_intent_id, payment_id, callback_signature }) {
+  return paymentRequest('/payments/bkash/execute', {
+    session_id, payment_intent_id, payment_id, callback_signature, callback_status: 'success',
+  });
+}
+
+export function queryBkashPayment({ session_id, payment_intent_id, payment_id }) {
+  return paymentRequest('/payments/bkash/query', { session_id, payment_intent_id, payment_id });
+}
+
+export function generatePaidReport(sessionId) {
+  return paymentRequest('/report/generate', { session_id: sessionId });
+}

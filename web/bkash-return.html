@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>bKash payment status — Mangrove Graduate Navigator</title>
+  <link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="./"><strong>Mangrove Graduate Navigator</strong></a></header>
+  <div id="bkash-return-sandbox-banner" class="sandbox-test-banner" role="note" hidden>TEST MODE · bKash sandbox · ৳118 simulated payment · no real money will be deducted</div>
+  <main class="shell">
+    <section class="card" aria-live="polite">
+      <h1 id="bkash-return-title">Checking your payment…</h1>
+      <p id="bkash-return-message">We are verifying the transaction directly with bKash.</p>
+      <div class="actions">
+        <button id="bkash-open-full-report" class="primary" type="button" hidden>Open purchased full report</button>
+        <button id="bkash-check-again" class="secondary" type="button" hidden>Check payment again</button>
+        <a id="bkash-return-home" class="secondary button-link" href="./">Back to Graduate Navigator</a>
+      </div>
+      <p id="bkash-check-feedback" class="subtle" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script type="module" src="./bkash-return.js"></script>
+</body>
+</html>

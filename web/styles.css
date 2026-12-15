@@ -296,3 +296,7 @@ html[lang="bn"] .paywall strong { font-family: "Noto Serif Bengali", serif; }
 .turnstile-start-wrap .status { margin-top: 8px; }
 #turnstile-start-widget { min-height: 0; width: 100%; max-width: 320px; overflow: hidden; }
 #turnstile-start-widget iframe { max-width: 100% !important; }
+
+/* bKash return page: test-host notice (removed on graduate.mangroveintel.com). */
+.sandbox-test-banner { text-align:center; padding:10px 16px; background:#f0f7f7; color:#143849; border-block:1px solid #b9d7d7; font:600 13px/1.4 system-ui,sans-serif; letter-spacing:.01em; }
+.sandbox-test-banner[hidden] { display:none; }
