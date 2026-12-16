@@ -11,6 +11,7 @@ import './followup.js';
 import './result-upsell.js';
 import './product-feedback.js';
 import './captcha-start.js';
+import './bkash-checkout.js';
 
 let currentStage = 'welcome';
 let handlingPopState = false;
