@@ -27,3 +27,10 @@ test('Cloudflare Pages CSP permits only the Mangrove gateway plus required clien
   assert.match(headers,/https:\/\/challenges\.cloudflare\.com/);
   assert.match(headers,/https:\/\/hdftqqhrsvespkdhunlr\.supabase\.co/);
 });
+
+test('purchased full report offers a PDF save that fetches nothing new',()=>{
+  assert.match(full,/id = 'download-full-paid-pdf'/);
+  assert.match(full,/window\.print\(\)/);
+  assert.match(full,/mountPdfControls\(\);\n\}/);
+  assert.match(full,/@media print\{\.gcn-paid-export\{display:none!important\}\}/);
+});
