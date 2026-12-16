@@ -16,6 +16,50 @@ async function fail(message) {
   if (status) status.textContent = message;
 }
 
+// Save-as-PDF for the purchased report. The renderer already lays the report out for A4
+// (@page rules, page frame, Bangla page numbers), so the browser's own "Save as PDF"
+// produces the same document the old server-side PDF route did. No new data is fetched.
+function mountPdfControls() {
+  if (!document.body || document.querySelector('#paid-report-export')) return;
+  const bn = language === 'bn';
+  const style = document.createElement('style');
+  style.textContent = [
+    '.gcn-paid-export{max-width:940px;margin:20px auto 0;padding:0 20px;color:#14202a;font:14px/1.5 system-ui,sans-serif}',
+    '.gcn-paid-export-inner{background:#fff;border:1px solid #cbd9dc;border-radius:9px;padding:13px 17px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}',
+    '.gcn-paid-export-info{display:grid;gap:3px;flex:1 1 220px}',
+    '.gcn-paid-export-info strong{font-size:15px}',
+    '.gcn-paid-export-info span{font-size:12.5px;color:#50616b}',
+    '.gcn-paid-export button{padding:11px 18px;border:1px solid #142638;border-radius:7px;background:#142638;color:#fff;font-family:inherit;font-weight:700;font-size:14px;line-height:1.35;cursor:pointer}',
+    '@media screen and (max-width:520px){.gcn-paid-export{margin:10px auto 0;padding:0 12px}.gcn-paid-export-inner{padding:13px}.gcn-paid-export button{width:100%}}',
+    '@media print{.gcn-paid-export{display:none!important}}',
+  ].join('');
+  document.head.appendChild(style);
+  const bar = document.createElement('section');
+  bar.id = 'paid-report-export';
+  bar.className = 'gcn-paid-export';
+  bar.setAttribute('aria-label', bn ? 'রিপোর্ট সংরক্ষণ' : 'Save your report');
+  const inner = document.createElement('div');
+  inner.className = 'gcn-paid-export-inner';
+  const info = document.createElement('div');
+  info.className = 'gcn-paid-export-info';
+  const heading = document.createElement('strong');
+  heading.textContent = bn ? 'পূর্ণ রিপোর্ট · PDF হিসেবে সংরক্ষণ করুন' : 'Full report · Save as PDF';
+  const hint = document.createElement('span');
+  hint.textContent = bn
+    ? 'বোতাম চাপার পর প্রিন্ট উইন্ডোতে "Save as PDF" বা "PDF হিসেবে সংরক্ষণ" বেছে নিন। আবার পেমেন্ট লাগবে না।'
+    : 'After pressing the button, choose "Save as PDF" in the print window. No additional payment.';
+  info.append(heading, hint);
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.id = 'download-full-paid-pdf';
+  button.textContent = bn ? 'PDF ডাউনলোড করুন' : 'Download PDF';
+  button.addEventListener('click', () => window.print());
+  inner.append(info, button);
+  bar.appendChild(inner);
+  const report = document.querySelector('main') || document.body.firstElementChild;
+  document.body.insertBefore(bar, report);
+}
+
 async function load() {
   if (!/^[0-9a-f-]{36}$/i.test(sessionId)) {
     return fail(language === 'bn' ? 'ফলাফলের পেজে ফিরে গিয়ে আবার চেষ্টা করুন।' : 'Return to your result and try again.');
@@ -50,6 +94,7 @@ async function load() {
   document.open();
   document.write(html);
   document.close();
+  mountPdfControls();
 }
 
 load().catch(() => fail(language === 'bn' ? 'রিপোর্টটি এখন খোলা যাচ্ছে না।' : 'The report is unavailable right now.'));
