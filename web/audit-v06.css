@@ -140,3 +140,11 @@
   .research-extra-card { padding: 15px; }
   .paid-value-grid { grid-template-columns: 1fr; }
 }
+
+/* Owner, 18 Dec 2026: the language switch in Jachai's style, as on the other Mangrove sites with two languages.
+   One pill holding both names, Bangla first; the current one is filled. */
+.language-toggle { padding: 4px; gap: 4px; border: 2px solid var(--accent-dark); border-radius: 999px; box-shadow: none; }
+.language-toggle button { min-height: 36px; min-width: 72px; padding: 0 14px; border: 0; border-radius: 999px; color: var(--accent-dark); font-size: 15px; }
+.language-toggle button[lang="bn"] { font-size: 16px; }
+.language-toggle button.active { background: var(--accent-dark); color: #fff; }
+@media (max-width: 420px) { .language-toggle { padding: 3px; gap: 2px; } .language-toggle button { min-width: 0; min-height: 34px; padding: 0 10px; font-size: 13.5px; } }
