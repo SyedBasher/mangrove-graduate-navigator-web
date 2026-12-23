@@ -28,17 +28,26 @@ test('robots and sitemap expose canonical Graduate Navigator URLs', () => {
   assert.match(robots, /User-agent: \*/);
   assert.match(robots, /Sitemap: https:\/\/graduate\.mangroveintel\.com\/sitemap\.xml/);
   assert.match(sitemap, /https:\/\/graduate\.mangroveintel\.com\//);
-  assert.match(sitemap, /https:\/\/graduate\.mangroveintel\.com\/privacy\.html/);
+  assert.match(sitemap, /https:\/\/graduate\.mangroveintel\.com\/privacy</);
   assert.doesNotMatch(sitemap, /full-report\.html/);
   assert.doesNotMatch(sitemap, /sample-report/);
 });
 
 test('privacy page is canonical and indexable', () => {
-  assert.match(privacy, /rel="canonical" href="https:\/\/graduate\.mangroveintel\.com\/privacy\.html"/);
+  assert.match(privacy, /rel="canonical" href="https:\/\/graduate\.mangroveintel\.com\/privacy"/);
   assert.match(privacy, /name="robots" content="index,follow"/);
 });
 
 test('web manifest contains PNG application icons', () => {
   assert.match(manifest, /mangrove-graduate-navigator-icon-192\.png/);
   assert.match(manifest, /mangrove-graduate-navigator-icon-512\.png/);
+});
+
+test('unknown addresses get a real 404 page, kept out of search', () => {
+  // Without web/404.html, Cloudflare Pages answers every unknown address with the home page and status 200
+  assert.match(read('web/404.html'), /name="robots" content="noindex"/);
+});
+
+test('the served home page has its heading before any script runs', () => {
+  assert.equal((index.match(/<h1/g) || []).length, 1);
 });
