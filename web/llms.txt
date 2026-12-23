@@ -1,0 +1,12 @@
+# Mangrove Graduate Navigator
+
+> A career-direction assessment for graduates in Bangladesh, in Bangla and English, by Mangrove Intelligence. It asks what a graduate can do, how they prefer to work and what is practical for them now. It usually takes 10 to 15 minutes, needs no CV, and gives a free result; a fuller paid report is optional.
+
+It gives career guidance. It is not a guarantee of employment or a validated psychological diagnosis.
+
+## Pages
+- [Start the assessment](https://graduate.mangroveintel.com/)
+- [Terms and privacy](https://graduate.mangroveintel.com/privacy)
+
+## Related
+- [Mangrove Intelligence](https://www.mangroveintel.com/): the company that makes it
