@@ -55,7 +55,7 @@ body { background: #edf4f1; }
 .tradeoff-card strong,
 .neutral-choice,
 .check-option span {
-  font-family: "Newsreader", Georgia, serif;
+  font-family: "Source Serif 4", Georgia, serif;
   font-weight: 600;
   letter-spacing: -.006em;
 }
@@ -70,9 +70,9 @@ html[lang="bn"] .check-option span {
 }
 
 .capability-choice { padding: 16px 17px; }
-.capability-choice span { font-size: 16.5px; line-height: 1.48; }
-.tradeoff-card strong { font-size: 18px; line-height: 1.4; }
-.neutral-choice { font-size: 15.5px; line-height: 1.45; }
+.capability-choice span { font-size: 17.5px; line-height: 1.48; }
+.tradeoff-card strong { font-size: 19px; line-height: 1.4; }
+.neutral-choice { font-size: 17px; line-height: 1.45; }
 
 .capability-step-label {
   display: flex;
@@ -80,7 +80,7 @@ html[lang="bn"] .check-option span {
   gap: 9px;
   margin-top: 23px;
   color: #354850;
-  font-size: 13px;
+  font-size: 15px;
 }
 .capability-step-label > span {
   width: 22px;
@@ -91,7 +91,7 @@ html[lang="bn"] .check-option span {
   border: 1px solid #9fb1b2;
   border-radius: 50%;
   color: var(--accent-dark);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   background: #f7faf9;
 }
@@ -102,8 +102,8 @@ html[lang="bn"] .check-option span {
   border-color: #c8d2d1;
   background: #fafbf9;
 }
-.evidence-heading span { font-size: 13px; line-height: 1.5; }
-.chip { border-color: #bcc8c8; font-size: 13px; padding: 9px 12px; }
+.evidence-heading span { font-size: 15px; line-height: 1.5; }
+.chip { border-color: #bcc8c8; font-size: 15px; padding: 9px 12px; }
 
 /* Keep checkbox and text in a fixed two-column rhythm on all browsers. */
 .check-grid { gap: 8px; }
@@ -111,6 +111,7 @@ html[lang="bn"] .check-option span {
   display: grid;
   grid-template-columns: 22px minmax(0, 1fr);
   align-items: start;
+  min-height: 48px;
   column-gap: 11px;
   padding: 12px 13px;
   background: #fff;
@@ -125,12 +126,12 @@ html[lang="bn"] .check-option span {
 }
 .check-option span {
   display: block;
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.42;
   text-align: left;
 }
 
-.field-help { display: block; margin-top: 1px; color: var(--muted); font-size: 12px; }
+.field-help { display: block; margin-top: 1px; color: var(--muted); font-size: 15px; }
 
 /* Make the eight preference questions unmistakably separate. */
 .preference-position {
@@ -144,8 +145,8 @@ html[lang="bn"] .check-option span {
   background: #f5faf8;
 }
 .preference-position > div:first-child { display: grid; gap: 1px; }
-.preference-position strong { font-size: 13px; color: var(--accent-dark); }
-.preference-position span { font-size: 11.5px; color: var(--muted); }
+.preference-position strong { font-size: 15px; color: var(--accent-dark); }
+.preference-position span { font-size: 14px; color: var(--muted); }
 .preference-dots { display: flex; gap: 5px; align-items: center; }
 .preference-dot {
   width: 7px;
@@ -160,7 +161,7 @@ html[lang="bn"] .check-option span {
   min-height: 22px;
   margin-top: 10px;
   color: var(--accent-dark);
-  font-size: 12.5px;
+  font-size: 15px;
   font-weight: 600;
 }
 .preference-enter { animation: preferenceIn .2s ease-out; }
@@ -180,14 +181,14 @@ html[lang="bn"] .check-option span {
 .discovery-card > span {
   display: block;
   color: var(--accent-dark);
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: .075em;
 }
 .discovery-card strong {
   display: block;
-  margin-top: 5px;
-  font-family: "Newsreader", Georgia, serif;
+  margin-top: 6px;
+  font-family: "Source Serif 4", Georgia, serif;
   font-size: 21px;
   line-height: 1.25;
 }
@@ -203,9 +204,9 @@ html[lang="bn"] .discovery-card strong { font-family: "Noto Serif Bengali", seri
   background: #c9d2d3;
 }
 .career-reference > div { background: #f8faf9; padding: 13px 14px; }
-.career-reference span { display: block; color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .055em; }
-.career-reference strong { display: block; margin-top: 3px; font-size: 16px; letter-spacing: .025em; }
-.career-reference p { grid-column: 1 / -1; margin: 0; padding: 12px 14px; background: #fff; color: var(--muted); font-size: 12.5px; }
+.career-reference span { display: block; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .055em; }
+.career-reference strong { display: block; margin-top: 3px; font-size: 17px; letter-spacing: .025em; }
+.career-reference p { grid-column: 1 / -1; margin: 0; padding: 12px 14px; background: #fff; color: var(--muted); font-size: 15px; }
 
 /* Sample-report action surfaces. */
 .fit-summary-grid {
@@ -215,25 +216,25 @@ html[lang="bn"] .discovery-card strong { font-family: "Noto Serif Bengali", seri
   margin: 20px 0 8px;
 }
 .fit-summary-card { border: 1px solid #c8d2d3; padding: 13px; background: #fbfcfb; }
-.fit-summary-card span { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .045em; }
-.fit-summary-card strong { display: block; margin-top: 3px; font-size: 18px; }
-.score-note { color: var(--muted); font-size: 12.5px; margin: 8px 0 0; }
+.fit-summary-card span { display: block; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .045em; }
+.fit-summary-card strong { display: block; margin-top: 3px; font-size: 19px; }
+.score-note { color: var(--muted); font-size: 15px; margin: 8px 0 0; }
 .path-card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
 .path-card { border: 1px solid #c7d0d1; padding: 16px; background: #fff; }
 .path-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.path-card h3 { margin: 0; font-size: 19px; }
+.path-card h3 { margin: 0; font-size: 20px; }
 .fit-pill {
   white-space: nowrap;
   border: 1px solid #95aaa7;
   background: #edf6f4;
   color: var(--accent-dark);
   padding: 4px 7px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
 }
-.path-card p { margin: 8px 0 0; font-size: 13.5px; }
+.path-card p { margin: 8px 0 0; font-size: 16px; }
 .skill-match { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.skill-match span { border: 1px solid #d5dcdd; background: #f7f9f9; padding: 4px 7px; font-size: 11.5px; }
+.skill-match span { border: 1px solid #d5dcdd; background: #f7f9f9; padding: 4px 7px; font-size: 14px; }
 .job-link-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 13px; }
 .job-link-row a {
   display: inline-flex;
@@ -243,7 +244,7 @@ html[lang="bn"] .discovery-card strong { font-family: "Noto Serif Bengali", seri
   padding: 7px 10px;
   color: #1d3e41;
   text-decoration: none;
-  font-size: 12.5px;
+  font-size: 15px;
   font-weight: 600;
   background: #fff;
 }
@@ -281,7 +282,7 @@ html[lang="bn"] .discovery-card strong { font-family: "Noto Serif Bengali", seri
   padding: 9px 0 0;
   border-top: 1px solid #e0e5e5;
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 14px;
 }
 .market-position-grid {
   display: grid;
@@ -294,9 +295,9 @@ html[lang="bn"] .discovery-card strong { font-family: "Noto Serif Bengali", seri
   padding: 12px;
   background: #fafbfb;
 }
-.market-position-card span { display: block; color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; }
-.market-position-card strong { display: block; margin-top: 4px; font-size: 14px; }
-.market-position-note { color: var(--muted); font-size: 12.5px; margin-top: 10px; }
+.market-position-card span { display: block; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+.market-position-card strong { display: block; margin-top: 4px; font-size: 16px; }
+.market-position-note { color: var(--muted); font-size: 15px; margin-top: 10px; }
 
 /* The report-language control should be hard to miss. */
 .report-language-switch {
@@ -308,7 +309,7 @@ html[lang="bn"] .discovery-card strong { font-family: "Noto Serif Bengali", seri
   background: #fff;
   box-shadow: 0 4px 14px rgba(20,32,42,.06);
 }
-.report-language-switch span { padding: 0 8px; color: var(--muted); font-size: 11px; font-weight: 600; }
+.report-language-switch span { padding: 0 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
 .report-language-switch button {
   border: 1px solid transparent;
   background: transparent;
@@ -325,8 +326,8 @@ html[lang="bn"] .discovery-card strong { font-family: "Noto Serif Bengali", seri
   border: 2px solid #77a79e;
   background: #edf7f4;
 }
-.discovery-report-card > span { display: block; margin-bottom: 6px; color: var(--accent-dark); font-size: 11px; font-weight: 800; letter-spacing: .055em; text-transform: uppercase; }
-.discovery-report-card strong { display: block; font-size: 20px; }
+.discovery-report-card > span { display: block; margin-bottom: 6px; color: var(--accent-dark); font-size: 13px; font-weight: 800; letter-spacing: .055em; text-transform: uppercase; }
+.discovery-report-card strong { display: block; font-size: 21px; }
 .discovery-report-card p { margin: 6px 0 0; }
 
 .method-details {
@@ -337,26 +338,26 @@ html[lang="bn"] .discovery-card strong { font-family: "Noto Serif Bengali", seri
 }
 .method-details summary { cursor: pointer; font-weight: 700; color: var(--accent-dark); }
 .method-details p,
-.method-details li { font-size: 13px; line-height: 1.5; }
+.method-details li { font-size: 15px; line-height: 1.5; }
 .method-details ul { margin: 8px 0 4px 20px; padding: 0; }
 
 @media (max-width: 720px) {
-  body { font-size: 16.5px; }
+  body { font-size: 17px; }
   .card { padding: 25px 18px; }
   .question-prompt { font-size: 24px; line-height: 1.31; }
   html[lang="bn"] .question-prompt { font-size: 22px; line-height: 1.55; }
-  .example-box span { font-size: 14px; line-height: 1.5; }
+  .example-box span { font-size: 16px; line-height: 1.5; }
   .capability-choice { padding: 16px 15px; }
-  .capability-choice span { font-size: 17.5px; line-height: 1.5; }
-  html[lang="bn"] .capability-choice span { font-size: 17px; line-height: 1.58; }
+  .capability-choice span { font-size: 18px; line-height: 1.5; }
+  html[lang="bn"] .capability-choice span { font-size: 18px; line-height: 1.58; }
   .tradeoff-card { min-height: 126px; }
-  .tradeoff-card strong { font-size: 18.5px; line-height: 1.45; }
-  html[lang="bn"] .tradeoff-card strong { font-size: 18px; line-height: 1.55; }
-  .neutral-choice { font-size: 16px; padding: 13px 14px; }
-  .check-option span { font-size: 16.5px; }
-  .field label { font-size: 14px; }
-  .field input, .field select { min-height: 49px; font-size: 16px; }
-  .chip { font-size: 13.5px; padding: 10px 12px; }
+  .tradeoff-card strong { font-size: 19px; line-height: 1.45; }
+  html[lang="bn"] .tradeoff-card strong { font-size: 19px; line-height: 1.55; }
+  .neutral-choice { font-size: 17px; padding: 13px 14px; }
+  .check-option span { font-size: 17.5px; }
+  .field label { font-size: 16px; }
+  .field input, .field select { min-height: 49px; font-size: 17px; }
+  .chip { font-size: 16px; padding: 10px 12px; }
   .fit-summary-grid, .path-card-grid, .market-position-grid { grid-template-columns: 1fr; }
   .career-reference { grid-template-columns: 1fr; }
   .career-reference p { grid-column: auto; }
@@ -365,7 +366,7 @@ html[lang="bn"] .discovery-card strong { font-family: "Noto Serif Bengali", seri
   .report-watermark { display: none; }
   .report-id-strip { flex-direction: column; gap: 3px; }
   .preference-position { align-items: flex-start; }
-  .preference-position span { font-size: 11px; }
+  .preference-position span { font-size: 14px; }
   .preference-dots { padding-top: 3px; }
   .report-language-switch span { display: none; }
 }
@@ -423,7 +424,7 @@ html[lang="bn"] .discovery-card strong { font-family: "Noto Serif Bengali", seri
   color: var(--accent-dark);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
-.feedback-scale { display: flex; justify-content: space-between; max-width: 360px; margin-top: 5px; color: var(--muted); font-size: 11px; }
+.feedback-scale { display: flex; justify-content: space-between; max-width: 360px; margin-top: 5px; color: var(--muted); font-size: 13px; }
 .feedback-card textarea {
   width: 100%;
   resize: vertical;
@@ -451,8 +452,8 @@ html[lang="bn"] .discovery-card strong { font-family: "Noto Serif Bengali", seri
   background: #fbfcfb;
   border-radius: 5px;
 }
-.qa-report-card > strong { font-size: 16px; color: var(--ink); }
-.qa-report-card > p { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.qa-report-card > strong { font-size: 17px; color: var(--ink); }
+.qa-report-card > p { margin: 6px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
 .qa-report-card .actions { margin-top: 14px; }
 @media (max-width: 720px) {
   .qa-report-grid { grid-template-columns: 1fr; }
@@ -470,13 +471,13 @@ html[lang="bn"] .discovery-card strong { font-family: "Noto Serif Bengali", seri
 .priority-card > span {
   display: block;
   margin-bottom: 5px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: .055em;
   opacity: .76;
   text-transform: uppercase;
 }
-.priority-card > strong { display: block; font-size: 17px; line-height: 1.45; }
+.priority-card > strong { display: block; font-size: 18px; line-height: 1.45; }
 html[lang="bn"] .priority-card > span,
 #report-bn .priority-card > span { letter-spacing: 0; text-transform: none; }
 
@@ -493,8 +494,8 @@ html[lang="bn"] .priority-card > span,
 }
 .path-diagnosis > strong,
 .path-strategy > strong {
-  font-size: 11.5px;
+  font-size: 14px;
   color: #31474c;
 }
 .path-diagnosis p,
-.path-strategy p { margin: 4px 0 0; font-size: 13px; }
+.path-strategy p { margin: 4px 0 0; font-size: 15px; }
